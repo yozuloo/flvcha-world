@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Flvcha World</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="theme-dark">
+
+  <div class="bg-image" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="left">
+        <button id="themeToggle" class="btn icon" aria-label="Przełącz motyw">🌙</button>
+      </div>
+
+      <div class="center">Flvcha world</div>
+
+      <div class="right">
+        <button id="openPlaylist" class="btn" aria-controls="playlistPanel">Playlist</button>
+      </div>
+    </header>
+
+    <section class="profile glass" aria-label="Profil użytkownika">
+      <div class="avatar-wrap">
+        <img src="https://media.discordapp.net/attachments/1152293010810359886/1167846345164468384/gif6.gif?ex=6920842a&is=691f32aa&hm=3f283bb41770a97936abfa3d3ce5d7fb668f5bd71b065a646306e5343fb36011&=" alt="avatar" class="avatar rotating" id="rotatingCover"/>
+      </div>
+      <div class="meta">
+        <h1 class="name">!x Cent</h1>
+        <div class="badges">⭐ 🕸️ ♛ 🔥</div>
+        <div class="joined">I'm learning to program in Visual Studio Code</div>
+      </div>
+    </section>
+
+    <section class="nowplaying glass" aria-label="Aktualnie odtwarzane">
+      <div class="np-left">
+        <img src="https://miro.medium.com/1*UJkYsrYLJc0taD-ZY_D1mg.gif" class="artist" alt="artist"/>
+        <div class="np-text">
+          <strong id="trackTitle" class="np-title"></strong>
+          <div id="trackArtist">nie wiem, $enar</div>
+        </div>
+      </div>
+      <img src="cover.jpg" class="cover" id="coverImg" alt="cover"/>
+    </section>
+
+    <section class="stats glass" aria-label="Statystyki">
+      <div>👁 <span id="views">1</span></div>
+      <div>📍 Polska</div>
+    </section>
+
+    <section class="player glass" aria-label="Odtwarzacz">
+      <audio id="audio" crossorigin="anonymous"></audio>
+
+      <div class="controls-row">
+        <button id="prev" class="control" aria-label="Poprzedni">⏮</button>
+        <button id="play" class="control" aria-label="Odtwórz / Pauza">▶️</button>
+        <button id="next" class="control" aria-label="Następny">⏭</button>
+
+        <div class="time" aria-live="polite"><span id="curTime">0:00</span> / <span id="dur">0:00</span></div>
+      </div>
+
+      <div class="slider-row">
+        <input type="range" id="seek" min="0" max="100" value="0" aria-label="Szukaj"/>
+      </div>
+
+      <div class="visualizer-wrap">
+        <canvas id="vis" width="800" height="100" role="img" aria-label="Wizualizator audio"></canvas>
+      </div>
+    </section>
+
+    <aside class="playlist-panel" id="playlistPanel" aria-hidden="true">
+      <h3>Playlist</h3>
+      <ul id="playlist"></ul>
+      <button id="closePlaylist" class="btn">Close</button>
+    </aside>
+
+    <!-- ✔ JEDYNY PRAWIDŁOWY PRZYCISK KONTAKT -->
+    <div class="top-bar">
+      <div class="contact-button" onclick="openContact()">
+        Kontakt
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ✔ JEDEN, POPRAWNY MODAL -->
+  <div id="contact-modal" class="modal" onclick="outsideClick(event)">
+    <div class="modal-content">
+      <span class="close-x" onclick="closeContact()">✖</span>
+
+      <h2 class="neon-title">Kontakt</h2>
+
+      <p class="label">Discord:</p>
+      <p class="discord-tag">fl7chaaltc_</p>
+
+      <a href="https://discord.gg/fastrp" target="_blank" class="discord-link">
+        ➜ Otwórz Discord
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

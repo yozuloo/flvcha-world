@@ -1,0 +1,336 @@
+:root{
+  --bg:#0b0d10;
+  --glass: rgba(255,255,255,0.04);
+  --accent:#6ea0ff;
+  --muted: rgba(255,255,255,0.7);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  
+background: var(--bg);
+
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  padding:28px;
+}
+
+/* background image (używa Twojego lokalnego obrazu) */
+.bg-image{
+  position:fixed; inset:0;
+  background-image: url("https://cdn.pixabay.com/animation/2022/11/30/10/45/10-45-37-403_512.gif");
+  background-size:cover; background-position:center;
+  opacity:5; filter:blur(6px) saturate(80%);
+  pointer-events:none; z-index:0;
+}
+
+.app{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 12px;}
+
+/* topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 6px;margin-bottom:16px}
+.btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:10px;color:inherit;cursor:pointer}
+.icon{font-size:16px}
+
+/* glass card */
+.glass{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;
+  padding:14px;
+  backdrop-filter: blur(8px) saturate(120%);
+  box-shadow: 0 8px 30px rgba(4,8,20,0.6);
+  margin-bottom:14px;
+}
+
+/* profile */
+.profile{display:flex;gap:16px;align-items:center}
+.avatar-wrap{width:100px;height:100px;border-radius:16px;overflow:hidden;flex:0 0 100px}
+.avatar{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s cubic-bezier(.2,.9,.2,1)}
+.rotating.playing{animation:rotate 6s linear infinite}
+@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.meta .name{font-size:32px;margin:0;color:white}
+.badges{opacity:0.9;margin-top:6px}
+.joined{opacity:0.8;font-size:13px;margin-top:6px}
+
+/* now playing */
+.nowplaying{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.np-left{display:flex;gap:12px;align-items:center}
+.artist{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.cover{width:74px;height:74px;border-radius:12px;object-fit:cover;box-shadow:inset 0 -8px 18px rgba(0,0,0,0.45)}
+
+/* stats */
+.stats{display:flex;gap:18px;font-size:14px;opacity:0.95}
+
+/* player */
+.player{padding:16px}
+.controls-row{display:flex;align-items:center;gap:12px;justify-content:flex-start}
+.control{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px;padding:8px 12px;border:1px solid rgba(255,255,255,0.05);cursor:pointer}
+.time{margin-left:auto;opacity:0.9}
+
+/* slider */
+.slider-row{margin-top:12px}
+input[type=range]::-webkit-slider-thumb{-webkit-apperance:none;width:16px;height:16px;border-radius:50%;background:...}
+
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 4px 14px rgba(78,118,255,0.25)}
+
+/* visualizer */
+.visualizer-wrap{margin-top:12px}
+#vis{width:100%;height:100px;display:block;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-radius:8px}
+
+/* playlist panel */
+.playlist-panel{position:fixed;right:20px;top:80px;width:320px;max-height:70vh;overflow:auto;padding:12px;border-radius:12px;background:rgba(10,12,15,0.95);border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(0,0,0,0.6);display:none;z-index:5}
+.playlist-panel h3{margin:0 0 8px 0}
+.playlist-panel ul{list-style:none;padding:0;margin:0}
+.playlist-panel li{padding:8px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid rgba(255,255,255,0.02);margin-bottom:8px;cursor:pointer}
+.playlist-panel li.playing{background:linear-gradient(90deg, rgba(110,160,255,0.08), rgba(110,160,255,0.02))}
+
+/* responsive */
+@media (max-width:720px){
+  .nowplaying{flex-direction:column;align-items:stretch}
+  .time{margin-left:8px}
+  .playlist-panel{position:static;width:auto;margin-top:12px;display:block}
+}
+
+/* light theme */
+body.theme-light{background:#f4f8ff;color:#081030}
+body.theme-light .bg-image{filter:blur(6px) saturate(90%) brightness(0.9);opacity:0.18}
+body.theme-light .glass{background:linear-gradient(180deg, rgba(10,20,40,0.02), rgba(10,20,40,0.01));border:1px solid rgba(5,20,40,0.06)}
+/* GÓRNY PASEK */
+.top-bar {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  background: #05060a;
+  backdrop-filter: blur(6px);
+  color: white;
+  font-size: 22px;
+}
+
+/* PRZYCISK KONTAKT */
+.contact-button {
+  cursor: pointer;
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 10px;
+  
+  background: rgba(0, 150, 255, 0.1);
+  color: #7ccaff;
+  
+  border: 1px solid rgba(0, 150, 255, 0.3);
+  
+  box-shadow: 0 0 12px rgba(0, 150, 255, 0.4);
+  
+  transition: 0.25s;
+}
+
+.contact-button:hover {
+  background: rgba(0, 150, 255, 0.25);
+  box-shadow: 0 0 18px rgba(0, 150, 255, 0.7);
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.modal-content {
+  width: 340px;
+  margin: 9% auto;
+  background: #0a0c12;
+  padding: 25px;
+  border-radius: 14px;
+  color: white;
+  text-align: center;
+
+  border: 1px solid rgba(0, 140, 255, 0.3);
+  box-shadow: 0 0 25px rgba(0, 140, 255, 0.2);
+}
+
+/* NAPIS KONTAKT */
+.neon-title {
+  margin-bottom: 15px;
+  color: #8cd2ff;
+  text-shadow: 0 0 10px #1a8cff, 0 0 20px #1a8cff;
+}
+
+/* TEKSTY */
+.label {
+  color: #8bb8ff;
+  margin-top: 5px;
+  font-size: 16px;
+}
+
+.discord-tag {
+  font-size: 20px;
+  margin-top: 3px;
+  font-weight: bold;
+  color: #d6ecff;
+  text-shadow: 0 0 6px #009dff;
+}
+
+/* LINK DO DISCORDA */
+.discord-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(0, 120, 255, 0.15);
+
+  border: 1px solid rgba(0, 120, 255, 0.35);
+  color: #7bcaff;
+  text-decoration: none;
+
+  box-shadow: 0 0 12px rgba(0, 135, 255, 0.35);
+  font-size: 18px;
+  transition: 0.25s;
+}
+
+.discord-link:hover {
+  background: rgba(0, 120, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 170, 255, 0.6);
+}
+
+/* PRZYCISK ZAMKNIJ */
+.close-btn {
+  margin-top: 20px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #9dcfff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+/* GÓRNY PASEK */
+.top-bar {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  color: white;
+  font-size: 22px;
+}
+
+/* PRZYCISK KONTAKT */
+.contact-button {
+  cursor: pointer;
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 10px;
+
+  background: rgba(0, 150, 255, 0.12);
+  color: #8cd2ff;
+
+  border: 1px solid rgba(0, 150, 255, 0.25);
+  box-shadow: 0 0 14px rgba(0, 150, 255, 0.4);
+
+  transition: 0.25s;
+}
+
+.contact-button:hover {
+  background: rgba(0, 150, 255, 0.3);
+  box-shadow: 0 0 22px rgba(0, 150, 255, 0.7);
+}
+
+/* MODAL NA CAŁY EKRAN */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  z-index: 9999; /* NAJWAŻNIEJSZE — zawsze ponad stroną */
+}
+
+/* OKNO W MODALU */
+.modal-content {
+  width: 360px;
+  padding: 25px;
+  border-radius: 14px;
+  background: #0a0c12;
+
+  border: 1px solid rgba(0, 150, 255, 0.35);
+  box-shadow: 0 0 28px rgba(0, 150, 255, 0.4);
+
+  color: white;
+  text-align: center;
+
+  position: relative;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* KRZYŻYK DO ZAMKNIĘCIA */
+.close-x {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  color: #89caff;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.close-x:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px #1a8cff;
+}
+
+/* NAPIS KONTAKT */
+.neon-title {
+  margin-bottom: 15px;
+  color: #8cd2ff;
+  text-shadow: 0 0 12px #1a8cff, 0 0 22px #1a8cff;
+}
+
+/* OPIS */
+.label {
+  color: #85b6ff;
+  font-size: 16px;
+}
+
+/* NICK DISCORDA */
+.discord-tag {
+  color: #d6ecff;
+  font-size: 21px;
+  font-weight: bold;
+  margin-top: 5px;
+  text-shadow: 0 0 8px #009dff;
+}
+
+/* PRZYCISK DISCORD */
+.discord-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 10px 18px;
+
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 18px;
+
+  color: #7bcaff;
+
+  background: rgba(0, 120, 255, 0.15);
+  border: 1px solid rgba(0, 120, 255, 0.35);
+  box-shadow: 0 0 15px rgba(0, 135, 255, 0.4);
+
+  transition: 0.25s;
+}
+
+.discord-link:hover {
+  background: rgba(0, 120, 255, 0.28);
+  box-shadow: 0 0 24px rgba(0, 170, 255, 0.7);
+}
